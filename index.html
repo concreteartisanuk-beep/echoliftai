@@ -338,8 +338,15 @@ body{padding-bottom:52px}
 </footer>
 <a class="sticky-call" href="tel:07494867646">Call Ian: 07494 867646</a>
 
+<script src="checkout.js"></script>
 <script>
-/* ---- SETTINGS: paste your Stripe Payment Links here. Empty = button opens WhatsApp with a ready-typed message. ---- */
+/* ---- CHECKOUT: plan buttons go straight to Stripe Checkout via the
+   server-side /api/create-checkout function (checkout.js). Prices live
+   server-side, so the browser only names a product -- it can never change
+   what a customer is charged. The Stripe key stays in Netlify's settings
+   and is never in this file. Optional: paste Stripe Payment Links in
+   CONFIG.links to use those instead for a plan. WhatsApp below is only
+   the fallback if checkout can't be reached. ---- */
 const CONFIG = {
   whatsapp: "447494867646",
   links: { pilot: "", starter: "", pro: "", agency: "", audit: "" },
@@ -351,10 +358,29 @@ const MSG = {
   pro: "Hi Ian, I'd like the Professional Sales Suite (£299/mo).",
   agency: "Hi Ian, I'm interested in the Agency White-Label plan (£699/mo)."
 };
+/* Server-side product keys in netlify/functions/create-checkout.mts
+   (amounts are set there: pilot £19 one-off, Starter £99/mo,
+   Professional £299/mo, Agency £699/mo). */
+const PRODUCT = { pilot: "pilot-setup", starter: "apexvoice-starter", pro: "apexvoice-pro", agency: "apexvoice-agency" };
+const waLink = (p) => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[p]);
+const checkoutFailed = (a, p) => {
+  /* Checkout couldn't start: turn this button into a clear WhatsApp fallback. */
+  a.textContent = "Checkout unavailable \u2014 WhatsApp Ian instead";
+  a.href = waLink(p); a.target = "_blank"; a.rel = "noopener";
+};
 document.querySelectorAll("a[data-plan]").forEach(a => {
   const p = a.dataset.plan;
-  a.href = CONFIG.links[p] || "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[p]);
-  a.target = "_blank"; a.rel = "noopener";
+  if (CONFIG.links[p]) { a.href = CONFIG.links[p]; a.target = "_blank"; a.rel = "noopener"; return; }
+  if (typeof window.echoliftCheckout !== "function") { a.href = waLink(p); a.target = "_blank"; a.rel = "noopener"; return; }
+  const label = a.textContent;
+  a.addEventListener("click", async e => {
+    e.preventDefault();
+    a.textContent = "Opening secure checkout\u2026";
+    a.style.pointerEvents = "none";
+    const ok = await window.echoliftCheckout(PRODUCT[p], { billing: "monthly",
+      onUnavailable: () => { a.style.pointerEvents = ""; checkoutFailed(a, p); } });
+    if (!ok && a.textContent.indexOf("Opening") === 0) { a.style.pointerEvents = ""; a.textContent = label; checkoutFailed(a, p); }
+  });
 });
 const menu = document.getElementById("menu"), list = document.getElementById("navlist");
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", list.classList.toggle("open")));
@@ -374,13 +400,28 @@ document.querySelectorAll("form[data-form]").forEach(form => {
         calls.push(fetch(CONFIG.demoEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: data.get("name"), company: data.get("business"), website: data.get("website"), phone: data.get("phone") }) }));
       const res = await Promise.all(calls);
       if (!res.every(r => r.ok)) throw new Error("bad response");
-      form.reset();
-      if (form.dataset.plan === "audit" && CONFIG.links.audit) {
-        status.className = "status ok"; status.textContent = "Thanks. Opening secure checkout...";
-        window.location.href = CONFIG.links.audit;
+      if (form.name === "audit") {
+        /* Lead captured above; now open direct Stripe Checkout for the £25 report.
+           The server needs the business details to write the report, so they are
+           passed along (business -> businessName, trade -> industry,
+           specialty -> usp). If checkout can't start, the form is left filled
+           in so nothing has to be re-typed. */
+        status.className = "status"; status.textContent = "Thanks. Opening secure checkout...";
+        if (CONFIG.links.audit) { form.reset(); window.location.href = CONFIG.links.audit; }
+        else if (typeof window.echoliftCheckout === "function") {
+          const brief = { businessName: data.get("business"), industry: data.get("trade"), city: data.get("city"), usp: data.get("specialty"), email: data.get("email") };
+          const ok = await window.echoliftCheckout("premium-report", { business: brief,
+            onUnavailable: () => { status.className = "status err"; status.textContent = "We couldn't open secure checkout. WhatsApp Ian on 07494 867646 and he'll send a payment link instead."; } });
+          if (ok) form.reset();
+        } else {
+          form.reset();
+          status.className = "status ok";
+          status.textContent = "Thanks. Ian will email you a secure payment link shortly.";
+        }
       } else {
+        form.reset();
         status.className = "status ok";
-        status.textContent = form.name === "demo" ? "Thanks. Ian will be in touch shortly to set up your demo call." : "Thanks. Ian will email you a secure payment link shortly.";
+        status.textContent = "Thanks. Ian will be in touch shortly to set up your demo call.";
       }
     } catch (err) {
       status.className = "status err";

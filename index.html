@@ -1,981 +1,394 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#060B18">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D0P6BP204"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9D0P6BP204');
-  </script>
-  <meta name="google-site-verification" content="rmxy16xc0tDcRS90agrg4zcBMEzGuGjI72Jm0bMkHkM" />
-  
-  <title>EchoLift AI — 24/7 AI Phone Receptionist Built for UK Trades & Small Businesses</title>
-  <meta name="description" content="Never miss another customer call while you're on a job or driving. EchoLift's AI phone receptionist answers in 2 rings, answers customer questions, and texts you the lead instantly. Built by a UK tradesman.">
-  <link rel="canonical" href="https://echoliftai.co.uk/">
-
-  <!-- OpenGraph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EchoLift AI">
-  <meta property="og:url" content="https://echoliftai.co.uk/">
-  <meta property="og:title" content="EchoLift AI — 24/7 AI Phone Receptionist for UK Businesses">
-  <meta property="og:description" content="Never miss another customer call while you're working. Answers in 2 rings with a natural UK accent and texts you the booking details immediately.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EchoLift AI — 24/7 AI Phone Receptionist for UK Businesses">
-  <meta name="twitter:description" content="Never miss another customer call while you're on site or driving. 100% money-back guarantee.">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
-  <!-- Vapi SDK -->
-  <script type="module">
-    import Vapi from "https://cdn.jsdelivr.net/npm/@vapi-ai/web/+esm";
-    window.Vapi = Vapi;
-  </script>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoLift AI: 24/7 AI Phone Receptionist for UK Trades & Small Businesses</title>
+<meta name="description" content="Never miss another customer call while you're on a job. EchoLift's AI receptionist answers in 2 rings, answers customer questions and texts you the lead instantly. Built by a UK tradesman.">
+<link rel="canonical" href="https://echoliftai.co.uk/">
+<meta name="google-site-verification" content="rmxy16xc0tDcRS90agrg4zcBMEzGuGjI72Jm0bMkHkM">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EchoLift AI">
+<meta property="og:title" content="EchoLift AI: 24/7 AI Phone Receptionist for UK Businesses">
+<meta property="og:description" content="Answers in 2 rings with a natural UK voice and texts you the booking details immediately.">
+<meta property="og:url" content="https://echoliftai.co.uk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EchoLift AI","url":"https://echoliftai.co.uk","telephone":"+447494867646","email":"contact@echoliftai.co.uk","areaServed":"GB"}</script>
+<!-- Google tag (gtag.js) - preserved from the previous homepage -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9D0P6BP204"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9D0P6BP204');
+</script>
+<style>
+:root{--ink:#1c262c;--slab:#e6e8e6;--paper:#f6f6f4;--hi:#ffb81c;--hi-d:#e09f00;--mid:#55646c;--line:#cdd1cf;--ok:#1f7a4d;--r:6px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.6 Barlow,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.05;letter-spacing:.2px}
+h1{font-size:clamp(2.7rem,7vw,4.9rem);font-weight:800}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin-bottom:.5rem}
+h3{font-size:1.55rem;font-weight:700;margin-bottom:.4rem}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+.lede{font-size:1.15rem;color:var(--mid);max-width:58ch}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-block;font:600 1rem/1 Barlow,sans-serif;padding:15px 22px;border-radius:var(--r);text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,background .15s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-hi{background:var(--hi);border-color:var(--hi)}
+.btn-hi:hover{background:var(--hi-d);border-color:var(--hi-d)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent}
+.btn-block{display:block;width:100%}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 1.7rem "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:.5px}
+.logo span{color:var(--hi)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--hi)}
+.menu{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:var(--r);padding:8px 12px;font:600 .95rem Barlow,sans-serif}
+/* hero */
+.hero{background:var(--slab);padding:72px 0 84px;border-bottom:8px solid var(--hi)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero p.lede{margin:22px 0 28px;color:#38464d}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.proof{margin-top:22px;font-size:.95rem;color:var(--mid);display:flex;gap:18px;flex-wrap:wrap}
+.proof b{color:var(--ink)}
+/* call mock */
+.phone{background:var(--ink);color:#fff;border-radius:28px;padding:22px 18px;box-shadow:0 24px 50px -20px rgba(28,38,44,.6);max-width:370px;margin-left:auto;width:100%}
+.phone .top{font-size:.85rem;color:#aab6bc;display:flex;justify-content:space-between;margin-bottom:14px}
+.bub{padding:11px 14px;border-radius:14px;margin:8px 0;font-size:.95rem;line-height:1.4;max-width:88%;opacity:0;animation:pop .45s forwards}
+.bub.ai{background:#2b3a42}
+.bub.me{background:#fff;color:var(--ink);margin-left:auto}
+.bub:nth-of-type(1){animation-delay:.5s}.bub:nth-of-type(2){animation-delay:1.6s}.bub:nth-of-type(3){animation-delay:2.9s}.bub:nth-of-type(4){animation-delay:4.2s}
+.sms{background:var(--hi);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.92rem;opacity:0;animation:pop .5s 5.5s forwards}
+.sms b{display:block;font-size:.8rem;margin-bottom:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:2px solid var(--ink);border-radius:var(--r);background:#fff}
+.step{padding:28px;border-right:2px solid var(--ink)}
+.step:last-child{border:0}
+.step .n{font:800 3rem "Barlow Condensed",sans-serif;color:var(--hi-d);line-height:1}
+.step p{color:var(--mid)}
+/* products */
+.alt{background:var(--slab)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.card.main{background:var(--ink);color:#fff}
+.card.main p,.card.main li{color:#d4dbde}
+.card ul{padding-left:1.1rem;margin:12px 0 20px;color:var(--mid)}
+.card li{margin:5px 0}
+.card .btn{margin-top:auto}
+.tag{display:inline-block;background:var(--hi);color:var(--ink);font-weight:600;font-size:.85rem;padding:3px 10px;border-radius:99px;margin-bottom:10px;align-self:flex-start}
+.price{font:800 2.8rem "Barlow Condensed",sans-serif;line-height:1}
+.price small{font:500 1rem Barlow,sans-serif;color:var(--mid)}
+.main .price small{color:#aab6bc}
+/* founder */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.founder blockquote{font:700 2.2rem/1.1 "Barlow Condensed",sans-serif;border-left:8px solid var(--hi);padding-left:20px}
+.founder p+p{margin-top:14px}
+.contact{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.pilot{margin-top:22px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--hi);border:2px solid var(--ink);border-radius:var(--r);padding:24px 28px}
+.pilot p{max-width:56ch}
+/* forms */
+.formcard{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px}
+label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 5px}
+input{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--line);border-radius:var(--r);background:#fff}
+input:focus{border-color:var(--ink);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px;align-items:start}
+.hp{position:absolute;left:-9999px}
+.status{margin-top:14px;font-weight:600;min-height:1.5em}
+.status.ok{color:var(--ok)}.status.err{color:#b3261e}
+.note{font-size:.9rem;color:var(--mid);margin-top:10px}
+/* faq */
+details{border-bottom:2px solid var(--line);padding:18px 0}
+summary{font:700 1.35rem "Barlow Condensed",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--mid);max-width:70ch}
+footer{background:var(--ink);color:#c5cfd3;padding:52px 0 36px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{text-decoration:none;margin-right:16px}
+footer a:hover{color:var(--hi)}
+.sticky-call{display:none}
+@media(max-width:860px){
+section{padding:60px 0}
+.hero .wrap,.founder,.two{grid-template-columns:1fr}
+.phone{margin:0 auto}
+.steps,.price-grid,.grid2{grid-template-columns:1fr}
+.step{border-right:0;border-bottom:2px solid var(--ink)}
+.step:last-child{border:0}
+.menu{display:block}
+nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--ink);flex-direction:column;padding:18px 22px 24px;gap:16px;align-items:flex-start}
+nav ul.open{display:flex}
+.sticky-call{display:block;position:fixed;bottom:0;left:0;right:0;z-index:15;background:var(--hi);text-align:center;padding:14px;font-weight:600;text-decoration:none;border-top:2px solid var(--ink)}
+body{padding-bottom:52px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bub,.sms{animation:none;opacity:1}.btn:hover{transform:none}}
+</style>
 </head>
 <body>
-
-  <!-- Navigation -->
-  <nav class="navbar glass">
-    <div class="nav-container">
-      <a href="#" class="brand-logo">
-        <i class="fa-solid fa-bolt-lightning text-gradient-primary"></i>
-        <span>EchoLift<span class="text-gradient-secondary"> AI</span></span>
-      </a>
-      
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
-      <div class="nav-menu" id="navMenu">
-        <ul class="nav-links">
-          <li><a href="#products">Products</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#about-us">About Us</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="/ai-guide.html"><i class="fa-solid fa-book-open"></i> Free AI Guide</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <a href="tel:01914062323" class="nav-phone"><i class="fa-solid fa-phone"></i> 0191 406 2323</a>
-          <button type="button" class="btn btn-primary" onclick="window.echoliftCheckout('pilot-setup')">
-            <i class="fa-solid fa-bolt"></i> Start 7-Day Pilot — £19
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="hero" id="home">
-    <div class="hero-bg-glow"></div>
-    <div class="hero-container">
-      <div class="hero-badge-row fade-in-up">
-        <div class="hero-badge" style="font-size: 0.82rem; padding: 0.4rem 1rem;">
-          <span class="live-dot"></span>
-          🇬🇧 24/7 AI Phone Receptionist Built for UK Trades & Small Businesses
-        </div>
-        <div class="visitor-pill" id="visitorPill">
-          <span class="live-dot"></span>
-          <span data-visitor-text>...</span>
-        </div>
-      </div>
-
-      <h1 class="hero-title fade-in-up delay-1" style="max-width: 860px; margin: 0 auto 1.5rem;">
-        Never Miss Another Customer Call <br/>
-        <span class="text-gradient-primary">While You're Working.</span>
-      </h1>
-      
-      <p class="hero-subtitle fade-in-up delay-2" style="max-width: 720px; font-size: 1.15rem; line-height: 1.7; margin-bottom: 2.25rem;">
-        When you're on a job, under a bonnet, or driving between clients, unanswered calls go straight to your competitor. 
-        <strong>EchoLift answers in 2 rings</strong> with a natural British voice, answers questions about your services, quotes guide prices, and texts you the booking details immediately.
-      </p>
-
-      <div class="hero-cta-group fade-in-up delay-3">
-        <button type="button" class="btn btn-primary btn-lg" onclick="window.echoliftCheckout('pilot-setup')">
-          <i class="fa-solid fa-bolt"></i> Start 7-Day Live Pilot — £19
-        </button>
-        <a href="#live-demo-section" class="btn btn-secondary btn-lg">
-          <i class="fa-solid fa-phone-volume"></i> Test Live AI Call Free
-        </a>
-      </div>
-
-      <p class="hero-reassure fade-in-up delay-3" style="margin-top: 1.5rem; font-size: 0.88rem; color: var(--text-muted);">
-        <i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> 100% Money-Back Guarantee if 0 jobs caught · Works with your existing mobile · Setup in 2 minutes
-      </p>
-
-      <ul class="trust-strip fade-in-up delay-3" aria-label="Why EchoLift">
-        <li><i class="fa-solid fa-shield-halved"></i> 100% money-back guarantee</li>
-        <li><i class="fa-solid fa-mobile-screen"></i> Works with your existing mobile</li>
-        <li><i class="fa-solid fa-bolt"></i> Setup in 2 minutes</li>
-        <li><i class="fa-solid fa-ban"></i> Cancel anytime</li>
-        <li><i class="fa-solid fa-lock"></i> Secure Stripe checkout</li>
-      </ul>
-
-      <!-- Clean Interactive Demo Section -->
-      <div class="hero-visual-grid fade-in-up delay-4" style="max-width: 820px;">
-        <div class="demo-widget-container" id="live-demo-section" style="width: 100%;">
-          <div class="demo-live-pill">
-            <span class="live-dot-pulse"></span>
-            <span>FREE INTERACTIVE TEST · HEAR IT LIVE</span>
-          </div>
-
-          <h3 class="demo-title" style="font-size: 1.45rem;">
-            <i class="fa-solid fa-headset text-gradient-primary"></i> Hear How Your AI Receptionist Sounds
-          </h3>
-          <p class="demo-intro" style="font-size: 0.95rem; margin-bottom: 1.5rem;">
-            Enter your details below. Our system prepares your custom trade knowledge base in seconds and calls your phone live so you can speak to it yourself.
-          </p>
-          
-          <div class="demo-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="demoContactName"><i class="fa-solid fa-user"></i> Your Name</label>
-                <input type="text" id="demoContactName" placeholder="e.g. Mark Davies" />
-              </div>
-              
-              <div class="form-group">
-                <label for="demoBizName"><i class="fa-solid fa-building"></i> Business / Trade Name</label>
-                <input type="text" id="demoBizName" placeholder="e.g. Davies Plumbing & Heating" />
-              </div>
-            </div>
-            
-            <div class="form-row">
-              <div class="form-group">
-                <label for="demoPhone"><i class="fa-solid fa-mobile-screen"></i> Mobile Phone <span class="input-subnote">(Where to ring you)</span></label>
-                <input type="tel" id="demoPhone" placeholder="e.g. 07123 456789" />
-              </div>
-
-              <div class="form-group">
-                <label for="demoWebsite"><i class="fa-solid fa-globe"></i> Website (Optional)</label>
-                <input type="url" id="demoWebsite" placeholder="e.g. www.daviesplumbing.co.uk" />
-              </div>
-            </div>
-
-            <div class="demo-action-buttons">
-              <button type="button" class="btn btn-primary btn-demo-call btn-outbound-pulse" id="btnOutboundPhoneCall" style="flex: 1; min-width: 220px;">
-                <i class="fa-solid fa-phone-volume" id="outboundCallIcon"></i>
-                <span id="outboundCallText">Call My Phone Now with AI</span>
-              </button>
-              
-              <button type="button" class="btn btn-secondary btn-demo-call" id="btnHomepageCall" style="flex: 1; min-width: 170px;">
-                <i class="fa-solid fa-desktop" id="demoCallIcon"></i>
-                <span id="demoCallText">Test in Browser</span>
-                <div class="wave-container" id="demoWaveContainer" style="display: none;">
-                  <div class="wave-bar"></div>
-                  <div class="wave-bar"></div>
-                  <div class="wave-bar"></div>
-                  <div class="wave-bar"></div>
-                </div>
-              </button>
-            </div>
-
-            <div class="demo-trust-row" style="justify-content: center; margin-top: 1rem;">
-              <span><i class="fa-solid fa-bolt text-success"></i> Instant call in ~3 seconds</span>
-              <span><i class="fa-solid fa-lock text-success"></i> 100% Free · No sales calls</span>
-              <span><i class="fa-solid fa-volume-high text-gradient-primary"></i> Natural British voice</span>
-            </div>
-
-            <div class="demo-direct-call">
-              <p>
-                <i class="fa-solid fa-phone"></i>
-                Prefer to ring directly from your mobile?
-                <a href="tel:01914062323">Dial 0191 406 2323</a>
-                <span>(Live 24/7 AI Receptionist line — test questions on pricing, services &amp; bookings)</span>
-              </p>
-            </div>
-
-            <div id="outboundCallStatus" class="outbound-status-box" style="display: none;">
-              <span class="status-icon"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
-              <span class="status-msg" id="outboundStatusMsg">Connecting to your mobile now...</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- How It Works Section -->
-  <section class="section" id="how-it-works">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag"><i class="fa-solid fa-sliders"></i> Simple Process</span>
-        <h2 class="section-title">How It Works in 3 Simple Steps</h2>
-        <p class="section-subtitle">No complicated software to learn. We do the setup so you can focus on working.</p>
-      </div>
-
-      <div class="card-grid-3">
-        <div class="glass-card text-center fade-in-up">
-          <div class="icon-box step-num step-1 mx-auto">
-            1
-          </div>
-          <h3 class="card-title">1. Tell Us About Your Work</h3>
-          <p class="card-desc" style="text-align: center; font-size: 0.95rem; line-height: 1.6;">
-            We build your custom AI receptionist trained on your services, standard prices, service areas, and answers to your common customer questions.
-          </p>
-        </div>
-
-        <div class="glass-card text-center fade-in-up delay-1">
-          <div class="icon-box step-num step-2 mx-auto">
-            2
-          </div>
-          <h3 class="card-title">2. Turn On Call Divert (2 Mins)</h3>
-          <p class="card-desc" style="text-align: center; font-size: 0.95rem; line-height: 1.6;">
-            We give you a simple divert code for your phone (e.g. *61*). Whenever you're busy on site or don't answer within 3 rings, calls divert automatically.
-          </p>
-        </div>
-
-        <div class="glass-card text-center fade-in-up delay-2">
-          <div class="icon-box step-num step-3 mx-auto">
-            3
-          </div>
-          <h3 class="card-title">3. Never Lose Another Job</h3>
-          <p class="card-desc" style="text-align: center; font-size: 0.95rem; line-height: 1.6;">
-            The AI answers in 2 rings, answers the caller's questions politely, gathers their details, and texts the lead straight to your mobile to quote.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products Section -->
-  <section class="section section-alt" id="products">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag"><i class="fa-solid fa-cubes"></i> Our Products</span>
-        <h2 class="section-title">Practical Tools to Win More Work</h2>
-        <p class="section-subtitle">Plain-English, sales-oriented tools built specifically for UK sole traders and small businesses.</p>
-      </div>
-
-      <div class="products-grid-2x2">
-        <!-- Product 1: ApexVoice -->
-        <div class="clean-product-card featured">
-          <span class="product-badge-pill green"><i class="fa-solid fa-star"></i> Core Product · Most Popular</span>
-          <div class="product-icon-wrap"><i class="fa-solid fa-headset text-gradient-primary"></i></div>
-          <h3>ApexVoice 24/7 AI Phone Receptionist</h3>
-          <p class="product-tagline">
-            A friendly, professional AI receptionist answering your business phone 24/7 in a natural British accent whenever you're busy or driving.
-          </p>
-
-          <div class="product-benefit-box">
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Stops lost jobs:</strong> Never let a customer hang up and call the next competitor on Google.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Quotes accurately:</strong> Answers FAQs, guide prices, and working hours from your custom factsheet.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Instant SMS leads:</strong> Texts caller name, number, and job details straight to your mobile.</span>
-            </div>
-          </div>
-
-          <div class="product-card-pricing">
-            <div>
-              <div class="price">£19 <span style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">Pilot</span></div>
-              <div class="price-note">Or £99/mo ongoing · 100% Money-back guarantee</div>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="window.echoliftCheckout('pilot-setup')">
-              <i class="fa-solid fa-bolt"></i> Try 7-Day Pilot — £19
-            </button>
-          </div>
-        </div>
-
-        <!-- Product 2: Small Business AI Guide -->
-        <div class="clean-product-card">
-          <span class="product-badge-pill blue"><i class="fa-solid fa-book-open"></i> Practical Handbook</span>
-          <div class="product-icon-wrap"><i class="fa-solid fa-book text-gradient-primary"></i></div>
-          <h3>The Small Business Guide to AI (2026)</h3>
-          <p class="product-tagline">
-            A 7-chapter, plain-English commercial handbook written for small business owners. Demystifying AI into practical daily workflows.
-          </p>
-
-          <div class="product-benefit-box">
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Copy-paste prompt swipe file:</strong> Write quotes, customer letters, and replies in 30 seconds.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Kill weekend paperwork:</strong> How to automate paper receipt scanning directly into your accounts.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Google Maps review strategy:</strong> The 5-minute lead response rule to rank #1 locally.</span>
-            </div>
-          </div>
-
-          <div class="product-card-pricing">
-            <div>
-              <div class="price">Free Online</div>
-              <div class="price-note">Or £13.99 for standalone commercial PDF edition</div>
-            </div>
-            <a href="/ai-guide.html" class="btn btn-secondary">
-              <i class="fa-solid fa-book-open-reader"></i> Read Free Guide
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 3: Local Competitor & Growth Audit -->
-        <div class="clean-product-card">
-          <span class="product-badge-pill blue"><i class="fa-solid fa-magnifying-glass-chart"></i> One-Off Audit</span>
-          <div class="product-icon-wrap"><i class="fa-solid fa-chart-line text-gradient-primary"></i></div>
-          <h3>Local Competitor & Google Growth Audit</h3>
-          <p class="product-tagline">
-            Find out what keywords local customers are searching for, where your top 3 rivals are winning work, and how to outrank them.
-          </p>
-
-          <div class="product-benefit-box">
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>8-Keyword local search plan:</strong> High-intent buying terms your local customers type in.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Competitor breakdown:</strong> Identifies weak spots and keyword gaps your rivals are ignoring.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Print-ready 10-section PDF:</strong> Yours to keep with a clear 90-day action roadmap.</span>
-            </div>
-          </div>
-
-          <div class="product-card-pricing">
-            <div>
-              <div class="price">£25 <span style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">One-off</span></div>
-              <div class="price-note">No recurring subscription · Delivered in minutes</div>
-            </div>
-            <a href="#growth-report" class="btn btn-secondary">
-              <i class="fa-solid fa-file-signature"></i> Order £25 Audit
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 4: Quote Follow-Up & Review Harvester -->
-        <div class="clean-product-card">
-          <span class="product-badge-pill green"><i class="fa-solid fa-comments-dollar"></i> Automated Follow-Up</span>
-          <div class="product-icon-wrap"><i class="fa-solid fa-star text-gradient-primary"></i></div>
-          <h3>Quote Follow-Up & Review Harvester</h3>
-          <p class="product-tagline">
-            Turn sent quotes into booked jobs with polite SMS follow-up sequences, and automatically harvest 5-star Google reviews after every job.
-          </p>
-
-          <div class="product-benefit-box">
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Resurrect cold quotes:</strong> Automatically checks in with customers who went quiet on a quote.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Google 5-star review collector:</strong> Texts happy customers directly with a 1-tap review link.</span>
-            </div>
-            <div class="benefit-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span><strong>Hands-free:</strong> Operates silently in the background so you never lose jobs to lack of follow-up.</span>
-            </div>
-          </div>
-
-          <div class="product-card-pricing">
-            <div>
-              <div class="price">Included</div>
-              <div class="price-note">Part of the Professional Sales Suite (£299/mo)</div>
-            </div>
-            <a href="#pricing" class="btn btn-secondary">
-              <i class="fa-solid fa-arrow-down"></i> View Pricing
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Us Section (The Real Story by Ian Henry) -->
-  <section class="about-section" id="about-us">
-    <div class="container">
-      <div class="about-card">
-        <div class="about-header">
-          <div class="founder-avatar">
-            <i class="fa-solid fa-user-gear"></i>
-          </div>
-          <div class="founder-title">
-            <h3>Built by a Tradesman, For Small Businesses</h3>
-            <p>A message from Ian Henry · Founder, EchoLift AI</p>
-          </div>
-        </div>
-
-        <div class="about-body">
-          <p>
-            I’ve spent years working in the trade (concrete and construction). I know firsthand the frustration of being in the middle of a concrete pour, up a ladder, or driving a mixer when the phone in your pocket starts buzzing.
-          </p>
-          <p>
-            <strong>You simply can’t pick up.</strong> And by the time you sit down at 6pm with a cuppa to check your voicemails, that potential customer has already phoned the next bloke on Google and booked him in. That’s hundreds—sometimes thousands—of pounds in lost work every single month.
-          </p>
-          <p>
-            I didn't build EchoLift AI for silicon valley tech firms or corporate call centres. I built it for sole traders, local contractors, plumbers, roofers, mechanics, and independent business owners who work with their hands and can't be chained to a desk answering phones all day.
-          </p>
-          <p style="margin-bottom: 0;">
-            No complicated jargon. No enterprise dashboards. Just reliable, straightforward tools that make sure your business never loses a customer when you're busy earning a living.
-          </p>
-        </div>
-
-        <div class="about-contact-bar">
-          <div class="contact-info">
-            <div>Got a question or want to chat about your business?</div>
-            <div>Direct Phone & WhatsApp: <strong>07494 867646</strong></div>
-          </div>
-          <div class="about-buttons">
-            <a href="https://wa.me/447494867646?text=Hi%20Ian,%20I'm%20interested%20in%20EchoLift%20AI%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-primary">
-              <i class="fa-brands fa-whatsapp fa-lg"></i> WhatsApp Ian Directly
-            </a>
-            <a href="tel:07494867646" class="btn btn-secondary">
-              <i class="fa-solid fa-phone"></i> Call 07494 867646
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag"><i class="fa-solid fa-tags"></i> Transparent Pricing</span>
-        <h2 class="section-title">Simple, Honest Pricing</h2>
-        <p class="section-subtitle">No hidden setup fees. No long contracts. Cancel anytime with a single click.</p>
-      </div>
-
-      <!-- Featured Entry Pilot Card -->
-      <div class="glass-card pilot-offer" id="pilot-offer">
-        <div class="pilot-offer-inner">
-          <div class="pilot-offer-copy">
-            <div class="pilot-guarantee-badge">
-              <i class="fa-solid fa-shield-halved"></i> 100% Money-Back Guarantee · Zero Recurring Fees
-            </div>
-            <div class="visitor-pill visitor-pill-inline" id="visitorProof" style="margin: 0.5rem 0 0.75rem; padding: 0.35rem 0.9rem; font-size: 0.78rem;">
-              <span class="live-dot"></span>
-              <span data-visitor-text>...</span>
-            </div>
-            <h3 class="pilot-offer-title">
-              7-Day Done-For-You AI Receptionist Pilot
-            </h3>
-            <p class="pilot-offer-text">
-              Not ready to commit to a £99/mo subscription? Let us build your custom AI voice receptionist and handle your unanswered calls for <strong>7 days for just £19 one-off</strong>.
-            </p>
-            <div class="pilot-offer-points">
-              <span><i class="fa-solid fa-check text-gradient-primary"></i> Custom trade knowledge base build</span>
-              <span><i class="fa-solid fa-check text-gradient-primary"></i> Divert setup assistance (we do the tech)</span>
-              <span><i class="fa-solid fa-check text-gradient-primary"></i> Instant SMS lead notes to your phone</span>
-            </div>
-          </div>
-
-          <div class="pilot-offer-side">
-            <div class="pilot-price">£19</div>
-            <div class="pilot-price-note">One-time · 100% money back if 0 jobs caught</div>
-            <button type="button" class="btn btn-primary btn-lg btn-block" onclick="window.echoliftCheckout('pilot-setup')">
-              <i class="fa-solid fa-bolt"></i> Start 7-Day Pilot — £19
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pricing Cards Grid -->
-      <div class="pricing-cards-grid-3">
-        <!-- Plan 1: Starter -->
-        <div class="glass-card pricing-card-item">
-          <div class="card-header">
-            <h3>Starter Receptionist</h3>
-            <div class="card-price"><span class="price-val">£99</span> <span class="price-period">/ month</span></div>
-            <p class="card-sub">Perfect for sole traders & local contractors.</p>
-          </div>
-          <ul class="feature-list">
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> 24/7 Inbound Call Answering</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Trained on Your Services & Prices</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Instant SMS Lead Alerts to Mobile</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Standard CRM & Lead Sync</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Single Business Account</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Cancel Anytime · No Contracts</li>
-          </ul>
-          <button type="button" class="btn btn-secondary btn-lg btn-block" onclick="window.echoliftCheckout('apexvoice-starter', { billing: 'monthly' })">
-            <i class="fa-solid fa-bolt"></i> Subscribe — £99 / mo
-          </button>
-        </div>
-
-        <!-- Plan 2: Professional -->
-        <div class="glass-card pricing-card-item popular-plan">
-          <div class="plan-popular-badge"><i class="fa-solid fa-fire"></i> Most Popular</div>
-          <div class="card-header">
-            <h3>Professional Sales Suite</h3>
-            <div class="card-price"><span class="price-val text-gradient-primary">£299</span> <span class="price-period">/ month</span></div>
-            <p class="card-sub">For busy service businesses & growing crews.</p>
-          </div>
-          <ul class="feature-list">
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> <strong>Everything in Starter Plan</strong></li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> <strong>Unlimited Outbound SMS Follow-Ups</strong></li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> <strong>Automated Quote Win-Back Engine</strong></li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> <strong>Automated Google Review Harvester</strong></li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Live Auto-Dial Telephony</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Priority 1-on-1 Setup Support from Ian</li>
-          </ul>
-          <button type="button" class="btn btn-primary btn-lg btn-block" onclick="window.echoliftCheckout('apexvoice-pro', { billing: 'monthly' })">
-            <i class="fa-solid fa-credit-card"></i> Subscribe — £299 / mo
-          </button>
-        </div>
-
-        <!-- Plan 3: Agency White-Label -->
-        <div class="glass-card pricing-card-item">
-          <div class="card-header">
-            <h3>Agency White-Label</h3>
-            <div class="card-price"><span class="price-val">£699</span> <span class="price-period">/ month</span></div>
-            <p class="card-sub">For agencies reselling AI receptionists to clients.</p>
-          </div>
-          <ul class="feature-list">
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Re-brand as Your Own SaaS Platform</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Unlimited Client Sub-Accounts</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Custom Branding, Colors & Logo</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Custom Markup & Billing Controls</li>
-            <li><i class="fa-solid fa-check text-gradient-primary"></i> Dedicated 1-on-1 Onboarding</li>
-          </ul>
-          <button type="button" class="btn btn-secondary btn-lg btn-block" onclick="window.echoliftCheckout('apexvoice-agency', { billing: 'monthly' })">
-            <i class="fa-solid fa-crown"></i> Deploy Agency — £699 / mo
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI Growth Report Section (£25 One-Off) -->
-  <section class="section section-alt" id="growth-report">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag"><i class="fa-solid fa-magnifying-glass-chart"></i> Local Search Audit</span>
-        <h2 class="section-title">Get Your Local Competitor & Growth Audit</h2>
-        <p class="section-subtitle">Tell us about your business and our system generates a 10-section, print-ready PDF growth report built specifically around your trade and town. A one-off £25 — no subscription, no sales call.</p>
-      </div>
-
-      <div class="report-layout">
-        <!-- Input form -->
-        <div class="glass-card report-form-card">
-          <h3><i class="fa-solid fa-wand-magic-sparkles text-gradient-primary"></i> Your Audit Brief</h3>
-
-          <div class="report-resume" id="reportResume" hidden>
-            <i class="fa-solid fa-rotate-left"></i>
-            <p id="reportResumeText"></p>
-          </div>
-
-          <div class="form-group">
-            <label for="reportBizName">Business name</label>
-            <input type="text" id="reportBizName" placeholder="e.g. Smith Roofing Ltd" autocomplete="organization" />
-          </div>
-          <div class="form-group">
-            <label for="reportIndustry">Trade / Industry</label>
-            <input type="text" id="reportIndustry" placeholder="e.g. Roofing, Plumbing, Joinery" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="reportCity">City / Location</label>
-              <input type="text" id="reportCity" placeholder="e.g. Leeds, Newcastle, Manchester" autocomplete="address-level2" />
-            </div>
-            <div class="form-group">
-              <label for="reportUsp">Your Main Specialty</label>
-              <input type="text" id="reportUsp" placeholder="e.g. Emergency roof repairs" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="reportEmail">Email address <span style="color: var(--text-muted); font-weight: 400;">(where to send your PDF)</span></label>
-            <input type="email" id="reportEmail" placeholder="you@business.co.uk" autocomplete="email" required />
-          </div>
-          <button type="button" class="btn btn-primary btn-lg btn-block" id="btnGenerateReport">
-            <i class="fa-solid fa-lock-open" id="reportBtnIcon"></i>
-            <span id="reportBtnText">Get My Report — £25</span>
-          </button>
-
-          <ul class="trust-row" style="margin-top: 1.25rem;">
-            <li><i class="fa-solid fa-lock"></i> Secure Stripe checkout</li>
-            <li><i class="fa-solid fa-ban"></i> One-off £25 — zero recurring charges</li>
-            <li><i class="fa-solid fa-bolt"></i> Delivered to your inbox within minutes</li>
-          </ul>
-        </div>
-
-        <!-- What the £25 buys -->
-        <div class="glass report-results" id="reportResults">
-          <div class="report-idle" id="reportIdle">
-            <div class="report-preview-wrap">
-              <img src="images/report_preview.jpg" alt="Premium 10-Section AI Growth Report PDF Preview" class="report-preview-img" loading="lazy" />
-            </div>
-            <h3 class="report-idle-title">A report written specifically for your business</h3>
-            <p>Ten sections, print-ready PDF: an 8-keyword plan, a local SEO audit, a competitor breakdown, content and social playbooks, and a 90-day action plan.</p>
-            <ul class="report-idle-list">
-              <li><i class="fa-solid fa-check text-gradient-primary"></i> Built from the details you enter above</li>
-              <li><i class="fa-solid fa-check text-gradient-primary"></i> Print-ready branded PDF, yours to keep</li>
-              <li><i class="fa-solid fa-check text-gradient-primary"></i> Permanent private link, emailed the moment it's ready</li>
-            </ul>
-          </div>
-
-          <div class="report-loading" id="reportLoading" style="display: none;">
-            <div class="report-spinner"></div>
-            <p id="reportLoadingText">Opening secure checkout…</p>
-          </div>
-
-          <div class="report-error" id="reportError" style="display: none;">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p id="reportErrorText"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="section faq-section" id="faq">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-tag"><i class="fa-solid fa-circle-question"></i> Questions & Answers</span>
-        <h2 class="section-title">Straight Answers to Common Questions</h2>
-        <p class="section-subtitle">Real questions from business owners before starting. If you have any other question, call Ian on 07494 867646.</p>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Will my customers know they are talking to an AI?</summary>
-          <div class="faq-answer">
-            <p>Our AI voice uses ultra-realistic British conversational models that sound remarkably natural. It speaks with warmth, handles pauses, and answers questions politely. Callers appreciate getting an instant human-sounding answer instead of being dumped into voicemail.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>What happens if a customer asks a difficult or unusual question?</summary>
-          <div class="faq-answer">
-            <p>If a caller asks something outside your configured factsheet (e.g., a complex custom architectural question), the AI handles it gracefully: <em>"That's a specific question I'd like our senior specialist to review. Can I take your postcode and mobile number so they can ring you back within the hour?"</em> It never guesses or makes things up.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How does call divert work with my mobile?</summary>
-          <div class="faq-answer">
-            <p>It's standard UK mobile functionality supported by EE, O2, Vodafone, Three, and all other networks. We provide you with a dedicated UK number and a 2-digit divert code (e.g. *61*). When you answer your phone, you speak as normal. When you don't answer within 3 rings, it diverts seamlessly to your AI receptionist.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How does the 100% Money-Back Guarantee work on the £19 pilot?</summary>
-          <div class="faq-answer">
-            <p>It's completely straightforward. If ApexVoice does not catch at least 1 genuine customer inquiry that you would have otherwise missed during your 7-day test, text or call Ian on 07494 867646 and we will refund your £19 back to your card immediately. Zero arguments.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Am I tied into any long contracts?</summary>
-          <div class="faq-answer">
-            <p>Never. The £19 pilot is a one-time fee with zero recurring billing. If you decide to stay on our monthly plan (£99/mo), it is a rolling 30-day subscription that you can pause or cancel at any time with a single click in your portal.</p>
-          </div>
-        </details>
-      </div>
-
-      <div class="faq-cta">
-        <button type="button" class="btn btn-primary btn-lg" onclick="window.echoliftCheckout('pilot-setup')">
-          <i class="fa-solid fa-bolt"></i> Start 7-Day Pilot — £19 (Money-Back Guarantee)
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand-logo">
-            <i class="fa-solid fa-bolt-lightning text-gradient-primary"></i>
-            <span>EchoLift<span class="text-gradient-secondary"> AI</span></span>
-          </div>
-          <p>
-            Practical AI call reception and business automation built for UK trades and small businesses.
-          </p>
-          <p class="footer-live">
-            <span class="live-dot"></span>
-            <span id="footerVisitorCount">...</span>
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <a href="#products">Products</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#about-us">About Us</a>
-          <a href="/ai-guide.html">Free AI Guide</a>
-          <a href="/portal/index.html">Client Portal</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <a href="tel:01914062323"><i class="fa-solid fa-phone"></i> Live demo line: 0191 406 2323</a>
-          <a href="tel:07494867646"><i class="fa-solid fa-phone"></i> Phone / WhatsApp: 07494 867646</a>
-          <a href="mailto:contact@echoliftai.co.uk"><i class="fa-solid fa-envelope"></i> contact@echoliftai.co.uk</a>
-          <a href="https://wa.me/447494867646?text=Hi%20Ian,%20I'm%20interested%20in%20EchoLift%20AI%20for%20my%20business." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Ian directly</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 EchoLift AI Ltd. Registered in England &amp; Wales. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="app.js"></script>
-  <script src="visitors.js"></script>
-  <script src="checkout.js"></script>
-  <script src="report.js"></script>
-  <script src="vapi-mobile-fix.js"></script>
-
-  <!-- Interactive AI Voice Receptionist Script -->
-  <script>
-    var vapiInstance = null;
-    const assistant = "74a2d264-ac9b-4943-90cf-de3dc022cc03"; // Echo Agent ID
-    const apiKey = "0ebf67d6-4eca-4d1a-ab96-b7158677fc9a";   // Vapi Public Key
-
-    let homepageVapi = null;
-    let isHomepageCallActive = false;
-
-    async function launchPersonalizedCall(mode) {
-      const btnOutbound = document.getElementById("btnOutboundPhoneCall");
-      const btnBrowser = document.getElementById("btnHomepageCall");
-      const statusBox = document.getElementById("outboundCallStatus");
-      const statusMsg = document.getElementById("outboundStatusMsg");
-
-      const name = document.getElementById("demoContactName")?.value.trim() || "there";
-      const company = document.getElementById("demoBizName")?.value.trim() || "Your Business";
-      const website = document.getElementById("demoWebsite")?.value.trim() || "";
-      const phoneInput = document.getElementById("demoPhone");
-      const phone = phoneInput?.value.trim() || "";
-
-      if (mode === "phone" && !phone) {
-        if (statusBox) statusBox.style.display = "block";
-        if (statusMsg) {
-          statusMsg.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber" style="font-size: 1.1rem;"></i> <strong>Mobile number required:</strong> Please enter your mobile number so our AI receptionist can ring you.`;
-        }
-        phoneInput?.focus();
-        return;
+<header>
+<div class="wrap nav">
+<a class="logo" href="#top">Echo<span>Lift</span> AI</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="navlist">Menu</button>
+<nav aria-label="Main"><ul id="navlist">
+<li><a href="#products">Products</a></li>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#about-us">About</a></li>
+<li><a href="/ai-guide">Free AI guide</a></li>
+<li><a class="btn btn-hi" data-plan="pilot" href="https://wa.me/447494867646">Start 7-day pilot, £19</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<h1>Never miss another customer call while you're working.</h1>
+<p class="lede">When you're on a roof, under a bonnet or mid-pour, EchoLift answers in 2 rings with a natural British voice, answers questions about your services, and texts you the booking details straight away.</p>
+<div class="cta-row">
+<a class="btn btn-hi" data-plan="pilot" href="https://wa.me/447494867646">Start 7-day pilot, £19</a>
+<a class="btn btn-ghost" href="#live-demo-section">Hear it call your phone</a>
+</div>
+<p class="proof"><span><b>Money back</b> if it catches 0 jobs</span><span><b>Works</b> with your existing mobile</span><span><b>Setup</b> in 2 minutes</span></p>
+</div>
+<div class="phone" aria-label="Example call between a customer and the EchoLift receptionist">
+<div class="top"><span>Missed call: 10:42</span><span>Diverted to EchoLift</span></div>
+<div class="bub ai">Good morning, Dave's Roofing. Dave's on a job right now. How can I help?</div>
+<div class="bub me">I've got a leaking flat roof. Can someone look at it this week?</div>
+<div class="bub ai">Of course. Can I take your name, postcode and best number so Dave can ring you back with a quote?</div>
+<div class="bub me">Mrs Patel, NE3, 0191 555 0142.</div>
+<div class="sms"><b>Text to Dave's mobile</b>New lead: Mrs Patel, NE3, 0191 555 0142. Leaking flat roof, wants a visit this week.</div>
+</div>
+</div>
+</section>
+
+<section id="how-it-works">
+<div class="wrap">
+<h2>Set up in three steps. We do the technical bit.</h2>
+<p class="lede">No software to learn. You keep working while we build it.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Tell us about your work</h3><p>We train your receptionist on your services, usual prices, service area and the questions customers keep asking.</p></div>
+<div class="step"><div class="n">2</div><h3>Turn on call divert</h3><p>We give you a short divert code, such as *61*. If you don't answer within 3 rings, the call goes to your receptionist. It takes two minutes.</p></div>
+<div class="step"><div class="n">3</div><h3>Get the lead by text</h3><p>The caller gets an answer, their details are taken, and the job lands on your phone to quote.</p></div>
+</div>
+</div>
+</section>
+
+<section id="products" class="alt">
+<div class="wrap">
+<h2>Practical tools to win more work</h2>
+<p class="lede">Built for sole traders, local contractors and independent business owners.</p>
+<div class="grid2">
+<div class="card main">
+<span class="tag">Most popular</span>
+<h3>ApexVoice AI phone receptionist</h3>
+<p>Answers your business line 24/7 whenever you're busy or driving.</p>
+<ul><li>Answers FAQs, guide prices and opening hours from your factsheet</li><li>Texts you the caller's name, number and job details</li><li>Stops callers hanging up and ringing the next firm on Google</li></ul>
+<div class="price">£19 <small>7-day pilot, then £99/mo</small></div>
+<p style="margin:12px 0 18px">Money back if it catches 0 jobs.</p>
+<a class="btn btn-hi" data-plan="pilot" href="https://wa.me/447494867646">Start 7-day pilot, £19</a>
+</div>
+<div class="card">
+<span class="tag">Quote follow-up</span>
+<h3>Quote follow-up and review collector</h3>
+<p>Polite text follow-ups on quotes that went quiet, and a one-tap Google review link sent after each job.</p>
+<ul><li>Chases customers who haven't replied to a quote</li><li>Collects 5-star Google reviews automatically</li><li>Runs in the background</li></ul>
+<p><b>Included in the Professional Sales Suite, £299/mo</b></p>
+<a class="btn btn-ink" href="#pricing" style="margin-top:16px">See pricing</a>
+</div>
+<div class="card">
+<span class="tag">One-off, £25</span>
+<h3>Local competitor and Google growth audit</h3>
+<p>See what local customers search for, where your top three rivals win work, and how to outrank them.</p>
+<ul><li>8-keyword local search plan</li><li>Competitor breakdown and keyword gaps</li><li>10-section PDF with a 90-day action plan</li></ul>
+<a class="btn btn-ink" href="#growth-report">Order the audit, £25</a>
+</div>
+<div class="card">
+<span class="tag">Free</span>
+<h3>The Small Business Guide to AI (2026)</h3>
+<p>Seven plain-English chapters on using AI in your daily work.</p>
+<ul><li>Copy-and-paste prompts for quotes, letters and replies</li><li>Turn paper receipts into data for your accounts</li><li>A simple Google Maps review strategy</li></ul>
+<a class="btn btn-ink" href="/ai-guide">Read the free guide</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about-us">
+<div class="wrap founder">
+<blockquote>Built by someone who's missed the call mid-pour.</blockquote>
+<div>
+<p>I've spent years in concrete and construction. I know the frustration of being in the middle of a pour, up a ladder or driving a mixer when the phone starts buzzing. You can't pick up, and by 6pm that customer has already booked someone else.</p>
+<p>I didn't build EchoLift for call centres or tech firms. I built it for people who work with their hands: plumbers, roofers, mechanics and independent owners. No jargon, no enterprise dashboards, just tools that stop you losing work while you're busy earning a living.</p>
+<p><b>Ian Henry</b>, Founder, EchoLift AI</p>
+<div class="contact">
+<a class="btn btn-hi" href="https://wa.me/447494867646?text=Hi%20Ian,%20I'm%20interested%20in%20EchoLift%20AI%20for%20my%20business.">WhatsApp Ian</a>
+<a class="btn btn-ghost" href="tel:07494867646">Call 07494 867646</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="alt">
+<div class="wrap">
+<h2>Simple, honest pricing</h2>
+<p class="lede">No setup fees. No long contracts. Cancel any time.</p>
+<div class="pilot">
+<div><h3>7-day done-for-you pilot, £19 one-off</h3><p>We build your receptionist and handle your unanswered calls for a week. Includes divert setup help and instant text alerts. Money back if it catches 0 jobs.</p></div>
+<a class="btn btn-ink" data-plan="pilot" href="https://wa.me/447494867646">Start the pilot</a>
+</div>
+<div class="price-grid">
+<div class="card">
+<h3>Starter receptionist</h3>
+<div class="price">£99 <small>/month</small></div>
+<ul><li>24/7 inbound call answering</li><li>Trained on your services and prices</li><li>Instant text lead alerts</li><li>Single business account</li><li>Cancel any time</li></ul>
+<a class="btn btn-ink" data-plan="starter" href="https://wa.me/447494867646">Subscribe, £99/mo</a>
+</div>
+<div class="card main">
+<span class="tag">Most popular</span>
+<h3>Professional sales suite</h3>
+<div class="price">£299 <small>/month</small></div>
+<ul><li>Everything in Starter</li><li>Unlimited outbound text follow-ups</li><li>Quote win-back engine</li><li>Google review collector</li><li>Priority setup support from Ian</li></ul>
+<a class="btn btn-hi" data-plan="pro" href="https://wa.me/447494867646">Subscribe, £299/mo</a>
+</div>
+<div class="card">
+<h3>Agency white-label</h3>
+<div class="price">£699 <small>/month</small></div>
+<ul><li>Resell under your own brand</li><li>Unlimited client sub-accounts</li><li>Custom branding and logo</li><li>Your own markup and billing</li><li>One-to-one onboarding</li></ul>
+<a class="btn btn-ink" data-plan="agency" href="https://wa.me/447494867646">Start with Agency, £699/mo</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="live-demo-section">
+<div class="wrap two">
+<div>
+<h2>Hear how your receptionist sounds</h2>
+<p class="lede">Enter your details and we'll arrange a test so you can speak to it yourself. Or ring the live line now and ask about prices, services and bookings.</p>
+<p style="margin-top:20px"><a class="btn btn-hi" href="tel:01914062323">Ring 0191 406 2323</a></p>
+<p class="note">Free. No sales pressure.</p>
+</div>
+<form class="formcard" name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form>
+<input type="hidden" name="form-name" value="demo">
+<p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label for="d-name">Your name</label><input id="d-name" name="name" required autocomplete="name">
+<label for="d-biz">Business or trade name</label><input id="d-biz" name="business" required autocomplete="organization">
+<label for="d-tel">Mobile number</label><input id="d-tel" name="phone" type="tel" required autocomplete="tel" placeholder="07...">
+<label for="d-web">Website (optional)</label><input id="d-web" name="website" type="url" placeholder="https://">
+<button class="btn btn-hi btn-block" style="margin-top:20px" type="submit">Book my free demo call</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
+<section id="growth-report" class="alt">
+<div class="wrap two">
+<div>
+<h2>Get your local competitor and growth audit</h2>
+<p class="lede">A 10-section PDF built around your trade and town: an 8-keyword plan, a local SEO audit, a competitor breakdown, content ideas and a 90-day action plan.</p>
+<p class="note" style="margin-top:18px">One-off £25. No subscription. Secure Stripe checkout.</p>
+</div>
+<form class="formcard" name="audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-plan="audit">
+<input type="hidden" name="form-name" value="audit">
+<p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label for="a-biz">Business name</label><input id="a-biz" name="business" required>
+<label for="a-trade">Trade or industry</label><input id="a-trade" name="trade" required>
+<label for="a-city">City or town</label><input id="a-city" name="city" required>
+<label for="a-spec">Your main specialty</label><input id="a-spec" name="specialty" required>
+<label for="a-mail">Email for your PDF</label><input id="a-mail" name="email" type="email" required autocomplete="email">
+<button class="btn btn-hi btn-block" style="margin-top:20px" type="submit">Order my audit, £25</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap" style="max-width:860px">
+<h2>Straight answers</h2>
+<details><summary>Will my customers know it's an AI?</summary><p>The voice is a natural British one that handles pauses and answers politely. Callers get an instant, helpful answer instead of voicemail.</p></details>
+<details><summary>What if a caller asks something unusual?</summary><p>If it's outside your factsheet, it won't guess. It takes the caller's postcode and number so you can ring them back.</p></details>
+<details><summary>How does call divert work?</summary><p>It's standard on EE, O2, Vodafone, Three and other UK networks. You get a dedicated number and a short code. When you don't answer within 3 rings, the call goes to your receptionist.</p></details>
+<details><summary>How does the money-back guarantee work?</summary><p>If ApexVoice doesn't catch at least one genuine enquiry you'd have missed during the 7-day pilot, text or call Ian on 07494 867646 and your £19 is refunded.</p></details>
+<details><summary>Am I tied into a contract?</summary><p>No. The pilot is a one-off fee. The monthly plans roll every 30 days and you can pause or cancel at any time.</p></details>
+<p style="margin-top:30px"><a class="btn btn-hi" data-plan="pilot" href="https://wa.me/447494867646">Start 7-day pilot, £19</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><b style="color:#fff;font-size:1.2rem">EchoLift AI</b><br>AI call reception and business automation for UK trades and small businesses.<br><br>© <span id="yr">2026</span> EchoLift AI Ltd. Registered in England and Wales.</div>
+<div>Phone and WhatsApp: <a href="tel:07494867646">07494 867646</a><br>Email: <a href="mailto:contact@echoliftai.co.uk">contact@echoliftai.co.uk</a><br><br><a href="#products">Products</a><a href="#pricing">Pricing</a><a href="/ai-guide">Free AI guide</a><a href="/portal/">Client portal</a></div>
+</div>
+</footer>
+<a class="sticky-call" href="tel:07494867646">Call Ian: 07494 867646</a>
+
+<script>
+/* ---- SETTINGS: paste your Stripe Payment Links here. Empty = button opens WhatsApp with a ready-typed message. ---- */
+const CONFIG = {
+  whatsapp: "447494867646",
+  links: { pilot: "", starter: "", pro: "", agency: "", audit: "" },
+  demoEndpoint: "/api/trigger-instant-ai-call" /* preserved from the previous homepage: Netlify function that rings the visitor with the AI receptionist */
+};
+const MSG = {
+  pilot: "Hi Ian, I'd like to start the £19 7-day pilot.",
+  starter: "Hi Ian, I'd like the Starter Receptionist (£99/mo).",
+  pro: "Hi Ian, I'd like the Professional Sales Suite (£299/mo).",
+  agency: "Hi Ian, I'm interested in the Agency White-Label plan (£699/mo)."
+};
+document.querySelectorAll("a[data-plan]").forEach(a => {
+  const p = a.dataset.plan;
+  a.href = CONFIG.links[p] || "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(MSG[p]);
+  a.target = "_blank"; a.rel = "noopener";
+});
+const menu = document.getElementById("menu"), list = document.getElementById("navlist");
+menu.addEventListener("click", () => menu.setAttribute("aria-expanded", list.classList.toggle("open")));
+list.addEventListener("click", e => { if (e.target.tagName === "A") { list.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+document.querySelectorAll("form[data-form]").forEach(form => {
+  const status = form.querySelector(".status"), btn = form.querySelector("button");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    status.className = "status"; status.textContent = "Sending...";
+    btn.disabled = true;
+    const data = new FormData(form);
+    try {
+      const calls = [fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })];
+      if (form.name === "demo" && CONFIG.demoEndpoint)
+        calls.push(fetch(CONFIG.demoEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: data.get("name"), company: data.get("business"), website: data.get("website"), phone: data.get("phone") }) }));
+      const res = await Promise.all(calls);
+      if (!res.every(r => r.ok)) throw new Error("bad response");
+      form.reset();
+      if (form.dataset.plan === "audit" && CONFIG.links.audit) {
+        status.className = "status ok"; status.textContent = "Thanks. Opening secure checkout...";
+        window.location.href = CONFIG.links.audit;
+      } else {
+        status.className = "status ok";
+        status.textContent = form.name === "demo" ? "Thanks. Ian will be in touch shortly to set up your demo call." : "Thanks. Ian will email you a secure payment link shortly.";
       }
-
-      if (isHomepageCallActive) {
-        if (homepageVapi && typeof homepageVapi.stop === "function") {
-          homepageVapi.stop();
-        }
-        return;
-      }
-
-      if (statusBox) statusBox.style.display = "block";
-      if (statusMsg) {
-        statusMsg.innerHTML = `<i class="fa-solid fa-magnifying-glass-chart fa-spin text-gradient-primary"></i> <strong>Preparing call for ${company}...</strong> Connecting...`;
-      }
-
-      let callData = null;
-      try {
-        const res = await fetch('/api/trigger-instant-ai-call', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, company, website, phone })
-        });
-        callData = await res.json();
-      } catch (err) {
-        console.error("API call error:", err);
-      }
-
-      if (mode === "phone") {
-        if (callData?.callTriggered) {
-          if (statusMsg) {
-            statusMsg.innerHTML = `<i class="fa-solid fa-phone-volume fa-shake text-success" style="font-size: 1.15rem;"></i> <strong>Calling ${callData.phone} now!</strong> Please pick up your mobile — your AI receptionist is ringing you live.`;
-          }
-        } else {
-          if (statusMsg) {
-            statusMsg.innerHTML = `<i class="fa-solid fa-circle-info text-amber"></i> Could not connect phone line. Check your number or click <strong>Test in Browser</strong> to hear your AI receptionist instantly!`;
-          }
-        }
-        return;
-      }
-
-      // Browser WebRTC mode
-      if (statusMsg) {
-        statusMsg.innerHTML = `<i class="fa-solid fa-circle-check text-success"></i> <strong>Connecting live audio call for ${company}...</strong>`;
-      }
-
-      const systemPrompt = callData?.systemPrompt || `You are Echo, the 24/7 AI Receptionist answering calls for "${company}". Greeting: "Thank you for calling ${company}, my name is Echo, how may I help you?"`;
-      const firstMsg = callData?.firstMessage || `Thank you for calling ${company}, my name is Echo, how may I help you?`;
-
-      if (!homepageVapi) {
-        let VapiClass = null;
-        if (typeof window.Vapi !== "undefined") {
-          VapiClass = window.Vapi.default || window.Vapi;
-        } else if (window.vapiSDK && window.vapiSDK.Vapi) {
-          VapiClass = window.vapiSDK.Vapi;
-        }
-
-        if (typeof VapiClass === "function") {
-          try {
-            homepageVapi = new VapiClass(apiKey);
-          } catch (e) {
-            console.error("Vapi instantiation error:", e);
-          }
-        } else if (window.vapiSDK && typeof window.vapiSDK.start === "function") {
-          homepageVapi = window.vapiSDK;
-        } else if (window.vapiInstance) {
-          homepageVapi = window.vapiInstance;
-        }
-      }
-
-      if (homepageVapi && typeof homepageVapi.on === "function") {
-        homepageVapi.removeAllListeners?.();
-
-        homepageVapi.on("call-start", () => {
-          isHomepageCallActive = true;
-          if (btnBrowser) {
-            btnBrowser.classList.add("active");
-            const txt = document.getElementById("demoCallText");
-            if (txt) txt.innerText = "End Call (Live)";
-            const wave = document.getElementById("demoWaveContainer");
-            if (wave) wave.style.display = "flex";
-          }
-        });
-
-        homepageVapi.on("call-end", () => {
-          isHomepageCallActive = false;
-          if (btnBrowser) {
-            btnBrowser.classList.remove("connecting", "active");
-            const txt = document.getElementById("demoCallText");
-            if (txt) txt.innerText = "Test in Browser";
-            const wave = document.getElementById("demoWaveContainer");
-            if (wave) wave.style.display = "none";
-          }
-        });
-
-        homepageVapi.on("error", (e) => {
-          console.error("Vapi Error:", e);
-          isHomepageCallActive = false;
-          if (btnBrowser) {
-            btnBrowser.classList.remove("connecting", "active");
-            const txt = document.getElementById("demoCallText");
-            if (txt) txt.innerText = "Test in Browser";
-            const wave = document.getElementById("demoWaveContainer");
-            if (wave) wave.style.display = "none";
-          }
-        });
-      }
-
-      if (!homepageVapi || typeof homepageVapi.start !== "function") {
-        console.warn("Vapi SDK not yet fully bound. Retrying in 1s...");
-        setTimeout(() => launchPersonalizedCall(mode), 1000);
-        return;
-      }
-
-      const overrides = {
-        firstMessageMode: "assistant-speaks-first",
-        firstMessage: firstMsg,
-        silenceTimeoutSeconds: 4,
-        maxDurationSeconds: 600,
-        voice: {
-          provider: "11labs",
-          voiceId: "b6T2IrWoTx7ZIb3BHJSg",
-          model: "eleven_flash_v2_5",
-          stability: 0.4,
-          similarityBoost: 0.8
-        },
-        model: {
-          provider: "openai",
-          model: "gpt-4o-mini",
-          temperature: 0.3,
-          maxTokens: 100,
-          messages: [{ role: "system", content: systemPrompt }]
-        },
-        transcriber: {
-          provider: "deepgram",
-          model: "nova-2",
-          language: "en-GB"
-        }
-      };
-
-      try {
-        await homepageVapi.start(assistant, overrides);
-      } catch (e) {
-        console.error("Failed to start voice call with overrides, trying default:", e);
-        try {
-          await homepageVapi.start(assistant);
-        } catch (err2) {
-          console.error("Default Vapi start failed:", err2);
-        }
-      }
+    } catch (err) {
+      status.className = "status err";
+      status.textContent = "That didn't send. Please WhatsApp or call Ian on 07494 867646.";
     }
-
-    const btnOutbound = document.getElementById("btnOutboundPhoneCall");
-    if (btnOutbound) {
-      btnOutbound.addEventListener("click", () => launchPersonalizedCall("phone"));
-    }
-
-    const btnBrowser = document.getElementById("btnHomepageCall");
-    if (btnBrowser) {
-      btnBrowser.addEventListener("click", () => launchPersonalizedCall("browser"));
-    }
-
-    (function (d, t) {
-      var g = document.createElement(t),
-        s = d.getElementsByTagName(t)[0];
-      g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
-      g.defer = true;
-      g.async = true;
-      s.parentNode.insertBefore(g, s);
-      g.onload = function () {
-        vapiInstance = window.vapiSDK.run({
-          apiKey: apiKey,
-          assistant: assistant,
-          config: {
-            position: "bottom-right",
-            offset: "20px",
-            width: "50px",
-            height: "50px",
-            idle: {
-              color: `rgb(93, 254, 202)`,
-              type: "pill",
-              title: "Have a quick question?",
-              subtitle: "Talk with Echo live",
-              icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone.svg`,
-            },
-            loading: {
-              color: `rgb(93, 254, 202)`,
-              type: "pill",
-              title: "Connecting...",
-              subtitle: "Please wait",
-              icon: `https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg`,
-            },
-            active: {
-              color: `rgb(255, 0, 0)`,
-              type: "pill",
-              title: "Call is active...",
-              subtitle: "End call",
-              icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg`,
-            },
-          },
-        });
-      };
-    })(document, "script");
-  </script>
+    btn.disabled = false;
+  });
+});
+</script>
 </body>
 </html>

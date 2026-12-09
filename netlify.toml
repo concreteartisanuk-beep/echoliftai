@@ -6,3 +6,9 @@
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
+
+# The homepage links /ai-guide (extensionless); send it to the real page.
+[[redirects]]
+  from = "/ai-guide"
+  to = "/ai-guide.html"
+  status = 301

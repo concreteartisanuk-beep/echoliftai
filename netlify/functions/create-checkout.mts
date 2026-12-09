@@ -222,7 +222,7 @@ export default async (req: Request, context: Context) => {
     if (body.product === 'ai-guide-booklet') {
       cancelPath = '/ai-guide.html?checkout=cancelled'
     } else if (body.product === 'pilot-setup' || (body.product && body.product.startsWith('apexvoice'))) {
-      cancelPath = '/?checkout=cancelled#apexvoice-pricing'
+      cancelPath = '/?checkout=cancelled#pricing'
     }
 
     // Stash the business details for the premium report so we can generate it

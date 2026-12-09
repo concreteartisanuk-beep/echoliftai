@@ -1,37 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Canonical XML Sitemap for EchoLift AI (echoliftai.co.uk)
-  Updated: 2026-09-05
+  Updated: 2026-12-09
+  Only public, indexable pages are listed. Post-payment pages
+  (premium-report, thanks), the operator portal and the outreach
+  proposal page are deliberately excluded.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://echoliftai.co.uk/</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://echoliftai.co.uk/premium-report.html</loc>
-    <lastmod>2026-09-05</lastmod>
+    <loc>https://echoliftai.co.uk/ai-guide.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://echoliftai.co.uk/proposal.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://echoliftai.co.uk/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://echoliftai.co.uk/portal/index.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://echoliftai.co.uk/portal/login.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://echoliftai.co.uk/terms.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

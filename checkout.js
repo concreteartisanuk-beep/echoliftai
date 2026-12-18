@@ -28,6 +28,15 @@
       return false;
     };
 
+    if (window.trackEvent) {
+      const prices = { 'pilot-setup': 19, 'apexvoice-starter': 99, 'apexvoice-pro': 299, 'apexvoice-agency': 699, 'premium-report': 25 };
+      window.trackEvent('begin_checkout', {
+        currency: 'GBP',
+        value: prices[product] || 0,
+        items: [{ item_id: product, item_name: product, price: prices[product] || 0, quantity: 1 }]
+      });
+    }
+
     try {
       const res = await fetch('/api/create-checkout', {
         method: 'POST',

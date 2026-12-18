@@ -18,14 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EchoLift AI","url":"https://echoliftai.co.uk","telephone":"+447494867646","email":"contact@echoliftai.co.uk","areaServed":"GB"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the free AI visibility check work?","acceptedAnswer":{"@type":"Answer","text":"You find out whether AI recommends you or your competitors when customers ask for your trade. You send us your business name and website; Ian asks ChatGPT, Gemini, Claude and Perplexity the questions your customers ask, and replies personally by email with what AI says about your business and who it recommends instead of you. It is free, with no card and no obligation. The £25 audit is the paid follow-up if you want the full written plan."}},{"@type":"Question","name":"Will my customers know it's an AI?","acceptedAnswer":{"@type":"Answer","text":"The voice is a natural British one that handles pauses and answers politely. Callers get an instant, helpful answer instead of voicemail."}},{"@type":"Question","name":"What if a caller asks something unusual?","acceptedAnswer":{"@type":"Answer","text":"If it's outside your factsheet, it won't guess. It takes the caller's postcode and number so you can ring them back."}},{"@type":"Question","name":"How does call divert work?","acceptedAnswer":{"@type":"Answer","text":"It's standard on EE, O2, Vodafone, Three and other UK networks. You get a dedicated number and a short code. When you don't answer within 3 rings, the call goes to your receptionist."}},{"@type":"Question","name":"How does the money-back guarantee work?","acceptedAnswer":{"@type":"Answer","text":"If ApexVoice doesn't catch at least one genuine enquiry you'd have missed during the 7-day pilot, text or call Ian on 07494 867646 and your £19 is refunded."}},{"@type":"Question","name":"Am I tied into a contract?","acceptedAnswer":{"@type":"Answer","text":"No. The pilot is a one-off fee. The monthly plans roll every 30 days and you can pause or cancel at any time."}}]}</script>
-<!-- Google tag (gtag.js) - preserved from the previous homepage -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9D0P6BP204"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9D0P6BP204');
-</script>
+<script src="/analytics.js"></script>
 <style>
 :root{--ink:#1c262c;--slab:#e6e8e6;--paper:#f6f6f4;--hi:#ffb81c;--hi-d:#e09f00;--mid:#55646c;--line:#cdd1cf;--ok:#1f7a4d;--r:6px}
 *{box-sizing:border-box;margin:0}
@@ -446,6 +439,7 @@ document.querySelectorAll("form[data-form]").forEach(form => {
         calls.push(fetch(CONFIG.demoEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: data.get("name"), company: data.get("business"), website: data.get("website"), phone: data.get("phone") }) }));
       const res = await Promise.all(calls);
       if (!res.every(r => r.ok)) throw new Error("bad response");
+      if (window.trackEvent) window.trackEvent("generate_lead", { form_name: form.name });
       if (form.name === "audit") {
         /* Lead captured above; now open direct Stripe Checkout for the £25 report.
            The server needs the business details to write the report, so they are
